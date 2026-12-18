@@ -38,11 +38,17 @@ You can install the core library along with specific vector store and ingestion 
 Download Debezium JARs
 ----------------------
 
-To run the embedded Debezium connector, you need to download the required database connector JAR files. If you have cloned the repository, a helper script is provided in the repository root under the ``tools/`` folder to automate this:
+To run the embedded Debezium connector, you need to download the required database connector JAR files. If you have cloned the repository, a helper script is provided in the repository root under the ``tools/`` folder to automate this. It installs the Debezium engine JARs together with the connector(s) selected via ``--connector`` (``postgres`` by default; ``mysql``, ``mongodb``, ``oracle``, ``sqlserver`` and ``spanner`` are also supported, and the option can be repeated):
 
 .. code-block:: bash
 
+   # PostgreSQL (default)
    python3 tools/setup_jars.py
+
+   # Other connectors, e.g. MySQL
+   python3 tools/setup_jars.py --connector mysql
+
+If direct download from Maven Central is not possible, add ``--use-maven`` to resolve the JARs with a local Maven installation instead.
 
 Projection Templates & Dollar-Sign Escaping
 -------------------------------------------

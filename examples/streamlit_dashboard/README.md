@@ -43,9 +43,9 @@ It showcases how operational transactions committed to MySQL binary logs are str
 
 * **Docker & Docker Compose** installed.
 * **Java 17+** installed (required for Debezium Embedded Engine).
-* Downloaded Debezium connector JARs:
+* Downloaded Debezium MySQL connector JARs:
   ```bash
-  python tools/setup_jars.py
+  python tools/setup_jars.py --connector mysql
   ```
 
 ---

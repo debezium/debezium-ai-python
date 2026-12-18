@@ -3,8 +3,13 @@ Changelog
 
 All notable changes to the ``pydebeziumai`` library will be documented in this file.
 
-Version 0.1.0 (TBD)
--------------------
+Version 0.2.0 (2026-12-18)
+--------------------------
+
+* **Tooling**: ``tools/setup_jars.py`` targets Debezium 3.8.0.Final and installs the connector(s) selected with ``--connector`` in the direct download mode too (previously only the common engine JARs were installed, causing ``ClassNotFoundException`` for the connector class unless ``--use-maven`` was used).
+
+Version 0.1.0
+-------------
 
 *Initial Pre-release*
 

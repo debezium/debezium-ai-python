@@ -43,11 +43,11 @@ Ensure Java 17+ is installed and set ``JAVA_HOME`` explicitly before running you
    # Windows
    set JAVA_HOME=C:\Program Files\Java\jdk-17
 
-Run the setup helper script to ensure all Debezium engine JAR dependencies are extracted into place:
+Run the setup helper script to ensure all Debezium engine JAR dependencies are extracted into place. Select the connector matching your source database with ``--connector`` (``postgres`` is the default). A ``ClassNotFoundException`` for a connector class such as ``io.debezium.connector.mysql.MySqlConnector`` means the JARs of that connector are not installed:
 
 .. code-block:: bash
 
-   python tools/setup_jars.py
+   python tools/setup_jars.py --connector mysql
 
 Offset Flush Intervals & Event Replay
 --------------------------------------
