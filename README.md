@@ -26,10 +26,12 @@ export JAVA_HOME=$(/usr/libexec/java_home -v17)
 set JAVA_HOME=C:\Program Files\Java\jdk-17
 ```
 
-Download Debezium engine dependencies using the cross-platform setup script:
+Download Debezium engine dependencies and the connector of your source database using the cross-platform setup script (`postgres` is the default, use `--connector` for others such as `mysql`):
 
 ```bash
 python tools/setup_jars.py
+# or, e.g. for MySQL
+python tools/setup_jars.py --connector mysql
 ```
 
 ## Why PyDebeziumAI?

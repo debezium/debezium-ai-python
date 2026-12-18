@@ -421,6 +421,8 @@ with col_left:
         else:
             product_options = {f"#{p['id']} - {p['name']} (${p['price']})": p for p in products}
             selected_label = st.selectbox("Select Product to Update", list(product_options.keys()))
+            if selected_label is None:
+                st.stop()
             selected_product = product_options[selected_label]
 
             with st.form("update_form"):
@@ -447,6 +449,8 @@ with col_left:
         else:
             product_options = {f"#{p['id']} - {p['name']} (${p['price']})": p for p in products}
             selected_label = st.selectbox("Select Product to Delete", list(product_options.keys()))
+            if selected_label is None:
+                st.stop()
             selected_product = product_options[selected_label]
 
             with st.form("delete_form"):

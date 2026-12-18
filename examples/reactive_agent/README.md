@@ -18,9 +18,9 @@ Unlike static RAG systems, the agent here reacts instantly when catalog items ar
 ## 🚀 How to Run
 
 ### 1. Download Debezium Jars
-Before running the sync pipeline, ensure you have downloaded the required Debezium embedded database jars:
+Before running the sync pipeline, ensure you have downloaded the required Debezium embedded database jars (this example uses PostgreSQL, the default connector):
 ```bash
-python3 tools/setup_jars.py
+python3 tools/setup_jars.py --connector postgres
 ```
 
 ### 2. Start PostgreSQL logical replication container

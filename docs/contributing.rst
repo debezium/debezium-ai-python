@@ -57,12 +57,12 @@ Running Tests
 The test suite contains both unit and integration tests.
 
 .. note::
-   Running integration tests requires a Java 17+ runtime and local Debezium JAR files. Ensure ``JAVA_HOME`` is configured and the database connector JARs are downloaded before running the tests:
+   Running integration tests requires a Java 17+ runtime and local Debezium JAR files. Ensure ``JAVA_HOME`` is configured and the database connector JARs are downloaded before running the tests (the MySQL end-to-end test needs the ``mysql`` connector):
 
    .. code-block:: bash
 
       export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-      python3 tools/setup_jars.py
+      python3 tools/setup_jars.py --connector mysql
       pytest
 
 Building Documentation

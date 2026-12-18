@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.abspath(".."))
 project = "pydebeziumai"
 copyright = "2026, The Debezium Authors"
 author = "Kodukulla Mohnish Mythreya"
-release = "0.1.0"
+release = "0.2.0"
 
 # Core extensions
 extensions = [

@@ -17,9 +17,14 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DEBEZIUM_VERSION = "3.7.0.Final"
+DEBEZIUM_VERSION = "3.8.0.Final"
 PYDBZENGINE_MIN_VERSION = "3.4.1.0"
 COMMON_ZIP_URL = f"https://repo1.maven.org/maven2/io/debezium/debezium-embedded/{DEBEZIUM_VERSION}/debezium-embedded-{DEBEZIUM_VERSION}-embedded-common.zip"
+
+
+def connector_zip_url(connector: str, version: str) -> str:
+    """Maven Central URL of the pre-packaged plugin archive of a Debezium connector."""
+    return f"https://repo1.maven.org/maven2/io/debezium/debezium-connector-{connector}/{version}/debezium-connector-{connector}-{version}-plugin.zip"
 
 
 def generate_pom_content(version: str, connectors: list[str]) -> str:
@@ -79,9 +84,9 @@ def run_mvn(cmd: str, cwd: Path) -> bool:
 
 
 def download_zip(url: str, dest_dir: Path) -> bool:
-    """Download and extract pre-packaged Debezium Embedded zip archive."""
+    """Download and extract a pre-packaged Debezium zip archive (embedded common or connector plugin)."""
     print(f"Downloading pre-packaged Debezium archive: {url}")
-    zip_path = dest_dir / "debezium-common.zip"
+    zip_path = dest_dir / url.rsplit("/", 1)[-1]
     try:
         urllib.request.urlretrieve(url, zip_path)
         print("[OK] Download complete. Extracting JARs...")
@@ -150,8 +155,9 @@ def main() -> None:
     downloaded = False
     if not args.use_maven and version == DEBEZIUM_VERSION:
         print("\n[2/4] Attempting direct ZIP download (Zero-Maven mode)...")
-        if download_zip(COMMON_ZIP_URL, out_dir):
-            downloaded = True
+        downloaded = download_zip(COMMON_ZIP_URL, out_dir) and all(
+            download_zip(connector_zip_url(conn, version), out_dir) for conn in connectors
+        )
 
     if not downloaded:
         print("\n[2/4] Checking Maven fallback...")
